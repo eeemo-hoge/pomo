@@ -195,11 +195,12 @@ int main() {
     clear_input_buffer(); 
     start_key_monitor();
     for (session = 1; session <= sessions; session++) {
+        cout << '\a' << flush; // Beep when switching to a new session.
         // Start reminder timing from zero for every work session.
         last_reminder_seconds = -1;
         cout << "\n========= Session " << session << "/" << sessions << " =========\n" << flush;
         cout << "Pomodoro timer started for " << minutes << " minutes ..\n" << flush;
-        streatch_reminder();
+        //streatch_reminder();
         cout << "(Soon will continue, this is just a music preview ..)\n" << flush;
         system("mpv --no-terminal ../media/2am.mp3 >/dev/null 2>&1 &");
         this_thread::sleep_for(chrono::seconds(5));
@@ -286,7 +287,7 @@ int main() {
 
         if (current_additional_break) {
             cout << "\n========= Additional Break Time! =========\n";
-            streatch_reminder();
+            //streatch_reminder();
             cout << "Additional break duration: " << additional_break_minutes << " minutes.\n";
             cout << "Additional break time soon will be start .. " << endl;
             cout << flush;
@@ -368,7 +369,7 @@ int main() {
             cout << flush;
         
             cout << "\n========= Long Break Time! =========\n";
-            streatch_reminder();
+            //streatch_reminder();
             if(counter > 0) {
                 cout << "\nYou have taken " << counter << " additional breaks so far.\n";
             }
@@ -389,7 +390,7 @@ int main() {
             } // Replace with the path to your audio file
             long_break_counter = 0; // Reset counter
         } else if (!current_additional_break) {
-            streatch_reminder();
+            //streatch_reminder();
             system("mpv --no-terminal ../media/2am.mp3 >/dev/null 2>&1 &"); // Replace with the path to your audio file
             cout << "\n========= Break Time! =========\n";
             cout << "(Soon will continue, this is just a music preview ..)\n" << flush;
